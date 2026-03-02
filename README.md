@@ -6,6 +6,23 @@
 
 정적 파일 서버로 실행하면 됩니다.
 
+개발 타깃 목록:
+
+```bash
+make help
+```
+
+가상환경 기반 실행:
+
+```bash
+make setup-venv
+make install
+source .venv/bin/activate
+make serve
+```
+
+기존 방식:
+
 ```bash
 python3 -m http.server 5173
 ```
@@ -15,8 +32,26 @@ python3 -m http.server 5173
 검증:
 
 ```bash
-npm run verify
+make test
+make test-fast
+make test-cov
+make verify
 ```
+
+모듈/통합 테스트 예시:
+
+```bash
+make test-module_skill
+make test-integration_coin
+```
+
+## TDD 가드레일
+
+- 구현 전에 실패 테스트(RED)를 먼저 추가합니다.
+- 최소 구현으로 GREEN을 만든 뒤 리팩터링합니다.
+- 커밋 전 `make test`와 `make verify` 통과를 기본 게이트로 사용합니다.
+
+테스트 출력은 `pytest-sugar` 플러그인을 통해 진행률 형태로 표시됩니다.
 
 ## 포함 기능
 
@@ -55,6 +90,6 @@ npm run verify
 ## 운영 자동화
 
 ```bash
-node scripts/ops/ops_round3_monitor.mjs --input ./tmp/events.ndjson --window-min 15
-npm run ops:gate:release
+make monitor MONITOR_INPUT=./tmp/events.ndjson MONITOR_WINDOW_MIN=15
+make gate-release
 ```

@@ -17,41 +17,34 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install dependencies (lockfile)
-        run: npm ci --ignore-scripts
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bootstrap venv + install deps
+        run: make install
 
       - name: Verify gameplay + QA regression suite
-        run: npm run verify
+        run: make verify
 
       - name: Verify release contract (ops)
-        run: npm run ops:gate:contract
+        run: make gate-contract
 
-      - name: Verify asset hash lock
-        run: node scripts/ops/verify_asset_hash_lock.mjs
-
-      - name: Verify signed bundle checksum
-        run: node scripts/ops/verify_signed_bundle.mjs
-
-      - name: Verify audio license manifest
-        run: node scripts/ops/verify_audio_manifest.mjs
-
-      - name: Verify audit event schema
-        run: node scripts/ops/verify_event_schema.mjs
-
-      - name: Verify size budgets
-        run: node scripts/ops/check_size_budgets.mjs
+      - name: Verify asset/security pack
+        run: make gate-assets
 
       - name: Verify load test gate
-        run: node scripts/ops/verify_load_test_gate.mjs
+        run: make gate-loadtest
 
       - name: Verify CycloneDX SBOM
-        run: node scripts/ops/generate_sbom.mjs --check
+        run: make gate-sbom
 
       - name: Verify dependency license gate
-        run: node scripts/ops/verify_dependency_licenses.mjs
+        run: make gate-license
 
       - name: Verify SCA policy (npm audit high+)
-        run: npm run ops:gate:sca
+        run: make gate-sca
 
       - name: Install malware scanner
         run: sudo apt-get update && sudo apt-get install -y clamav
