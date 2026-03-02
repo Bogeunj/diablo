@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "name": "round3-ops-live",
+  "refreshSeconds": 10,
+  "window": "15m",
+  "datasource": "event_log_v2",
+  "panels": [
+    {
+      "id": "kpi-low-level-kill-rate",
+      "title": "Low Level Kill Rate (L1-L5)",
+      "unit": "percent",
+      "query": "sum(payload.lowLevelKills)/sum(payload.lowLevelEncounters)",
+      "filter": "eventName=evt_balance_adjust_applied",
+      "thresholds": {
+        "warning": 0.35,
+        "critical": 0.2,
+        "direction": "below"
+      }
+    },
+    {
+      "id": "kpi-respawn-survival-p50",
+      "title": "Respawn Survival P50",
+      "unit": "seconds",
+      "query": "percentile(payload.survivalSeconds, 50)",
+      "filter": "eventName=evt_respawn_grace_start",
+      "thresholds": {
+        "warning": 18,
+        "critical": 10,
+        "direction": "below"
+      }
+    },
+    {
+      "id": "kpi-skill-fx-success-rate",
+      "title": "Skill FX Success Rate",
+      "unit": "percent",
+      "query": "count(payload.ok=true)/count(*)",
+      "filter": "eventName=evt_skill_fx_triggered",
+      "thresholds": {
+        "warning": 0.985,
+        "critical": 0.97,
+        "direction": "below"
+      }
+    },
+    {
+      "id": "kpi-coin-drift-rate",
+      "title": "Coin Drift Rate",
+      "unit": "percent",
+      "query": "avg(payload.driftRate)",
+      "filter": "eventName=evt_coin_reconcile",
+      "thresholds": {
+        "warning": 0.005,
+        "critical": 0.01,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "kpi-sfx-dedupe-error-rate",
+      "title": "SFX Dedupe Error Rate",
+      "unit": "percent",
+      "query": "count(payload.dedupeFailed=true)/count(payload.dedupeEligible=true)",
+      "filter": "eventName=evt_sfx_played",
+      "thresholds": {
+        "warning": 0.008,
+        "critical": 0.015,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "kpi-fps-p50",
+      "title": "FPS P50",
+      "unit": "fps",
+      "query": "percentile(payload.fpsP50, 50)",
+      "filter": "eventName=evt_perf_sample",
+      "thresholds": {
+        "warning": 45,
+        "critical": 30,
+        "direction": "below"
+      }
+    },
+    {
+      "id": "kpi-frame-time-p95-ms",
+      "title": "Frame Time P95",
+      "unit": "milliseconds",
+      "query": "percentile(payload.tickP95Ms, 95)",
+      "filter": "eventName=evt_perf_sample",
+      "thresholds": {
+        "warning": 22,
+        "critical": 33,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "kpi-contact-tick-p95-ms",
+      "title": "Contact Tick P95",
+      "unit": "milliseconds",
+      "query": "percentile(payload.contactTickP95Ms ?? payload.multiHitTickP95Ms ?? payload.tickP95Ms, 95)",
+      "filter": "eventName=evt_perf_sample",
+      "thresholds": {
+        "warning": 12,
+        "critical": 18,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "kpi-heap-growth-mb-hour",
+      "title": "Heap Growth MB/h",
+      "unit": "mb_per_hour",
+      "query": "avg(payload.heapMbHourGrowth)",
+      "filter": "eventName=evt_perf_sample",
+      "thresholds": {
+        "warning": 5.0,
+        "critical": 8.0,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "kpi-coin-sync-ack-p95-ms",
+      "title": "Coin Sync ACK P95",
+      "unit": "milliseconds",
+      "query": "percentile(payload.ackP95Ms, 95)",
+      "filter": "eventName=evt_coin_reconcile",
+      "thresholds": {
+        "warning": 250,
+        "critical": 400,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "guard-death-loop",
+      "title": "Infinite Death Loop Sessions",
+      "unit": "count",
+      "query": "count_by(sessionId where count(evt_respawn_grace_start in 5m)>=8)",
+      "filter": "eventName=evt_respawn_grace_start",
+      "thresholds": {
+        "warning": 1,
+        "critical": 3,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "guard-respawn-frequency",
+      "title": "Respawn Frequency / Session (5m)",
+      "unit": "count",
+      "query": "max(count_by(sessionId where count(evt_respawn_grace_start or evt_coin_reclaim.reason=death in 5m)))",
+      "filter": "eventName=evt_respawn_grace_start or (eventName=evt_coin_reclaim and payload.reason=death)",
+      "thresholds": {
+        "warning": 4,
+        "critical": 6,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "guard-gold-retention-value-p95",
+      "title": "Field Gold Retention P95",
+      "unit": "gold",
+      "query": "percentile(payload.fieldCoinValue, 95)",
+      "filter": "eventName in (evt_coin_drop, evt_coin_reclaim, evt_coin_reconcile)",
+      "thresholds": {
+        "warning": 600,
+        "critical": 900,
+        "direction": "above"
+      }
+    },
+    {
+      "id": "guard-post-death-reclaim-success-rate",
+      "title": "Post-Death Reclaim Success Rate",
+      "unit": "percent",
+      "query": "clamp01(count(evt_coin_reclaim where payload.reason=reclaim)/count(evt_coin_reclaim where payload.reason=death))",
+      "filter": "eventName=evt_coin_reclaim",
+      "thresholds": {
+        "warning": 0.98,
+        "critical": 0.95,
+        "direction": "below"
+      }
+    },
+    {
+      "id": "guard-coin-mismatch",
+      "title": "Coin Reconcile Mismatch Count",
+      "unit": "count",
+      "query": "count(payload.driftRate > 0.01)",
+      "filter": "eventName=evt_coin_reconcile",
+      "thresholds": {
+        "warning": 3,
+        "critical": 7,
+        "direction": "above"
+      }
+    }
+  ]
+}

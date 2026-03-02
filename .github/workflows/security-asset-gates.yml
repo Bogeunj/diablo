@@ -1,0 +1,66 @@
+name: security-asset-gates
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  release-ops-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies (lockfile)
+        run: npm ci --ignore-scripts
+
+      - name: Verify gameplay + QA regression suite
+        run: npm run verify
+
+      - name: Verify release contract (ops)
+        run: npm run ops:gate:contract
+
+      - name: Verify asset hash lock
+        run: node scripts/ops/verify_asset_hash_lock.mjs
+
+      - name: Verify signed bundle checksum
+        run: node scripts/ops/verify_signed_bundle.mjs
+
+      - name: Verify audio license manifest
+        run: node scripts/ops/verify_audio_manifest.mjs
+
+      - name: Verify audit event schema
+        run: node scripts/ops/verify_event_schema.mjs
+
+      - name: Verify size budgets
+        run: node scripts/ops/check_size_budgets.mjs
+
+      - name: Verify load test gate
+        run: node scripts/ops/verify_load_test_gate.mjs
+
+      - name: Verify CycloneDX SBOM
+        run: node scripts/ops/generate_sbom.mjs --check
+
+      - name: Verify dependency license gate
+        run: node scripts/ops/verify_dependency_licenses.mjs
+
+      - name: Verify SCA policy (npm audit high+)
+        run: npm run ops:gate:sca
+
+      - name: Install malware scanner
+        run: sudo apt-get update && sudo apt-get install -y clamav
+
+      - name: Malware scan audio assets
+        run: clamscan -r --infected --no-summary assets/audio assets/vendor
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx-round3
+          path: security/sbom-cyclonedx-round3.json

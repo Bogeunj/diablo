@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "generatedAt": "2026-03-02T00:00:00Z",
+  "allowedLicenses": [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "ISC",
+    "MIT"
+  ],
+  "dependencies": []
+}

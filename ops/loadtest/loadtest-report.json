@@ -1,0 +1,11 @@
+{
+  "scenario": "round4-multi-hit-coin-integrity",
+  "generatedAt": "2026-03-02T05:30:00Z",
+  "durationSec": 600,
+  "eventProcessingLagP95Ms": 180,
+  "eventBurstRatePerMin": 1100,
+  "duplicateRewardRate": 0,
+  "duplicateRewardCount": 0,
+  "result": "pass",
+  "notes": "baseline synthetic load gate for CI"
+}

@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-diablo.local/ops/event-schema-v2.json",
+  "title": "Round3 Operations Event Schema v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ts",
+    "sessionId",
+    "playerIdHash",
+    "eventName",
+    "schemaVersion",
+    "buildVersion",
+    "severity",
+    "payload"
+  ],
+  "properties": {
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "playerIdHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32,128}$"
+    },
+    "eventName": {
+      "type": "string",
+      "enum": [
+        "evt_balance_adjust_applied",
+        "evt_respawn_grace_start",
+        "evt_skill_fx_triggered",
+        "evt_sfx_played",
+        "evt_coin_drop",
+        "evt_coin_reclaim",
+        "evt_coin_reconcile",
+        "evt_perf_sample",
+        "evt_spawn_seed_audit",
+        "evt_authority_state"
+      ]
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "buildVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["info", "warning", "critical"]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "const": "evt_balance_adjust_applied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "playerLevel",
+              "enemyLevel",
+              "deathStreak",
+              "lowLevelKills",
+              "lowLevelEncounters"
+            ],
+            "properties": {
+              "playerLevel": { "type": "integer", "minimum": 1 },
+              "enemyLevel": { "type": "integer", "minimum": 1 },
+              "deathStreak": { "type": "integer", "minimum": 0 },
+              "lowLevelKills": { "type": "integer", "minimum": 0 },
+              "lowLevelEncounters": { "type": "integer", "minimum": 0 },
+              "deathReliefCap": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "const": "evt_respawn_grace_start"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["deathStreak", "graceSeconds", "survivalSeconds"],
+            "properties": {
+              "deathStreak": { "type": "integer", "minimum": 1 },
+              "graceSeconds": { "type": "number", "minimum": 0 },
+              "survivalSeconds": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "const": "evt_skill_fx_triggered"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["skillId", "skillStage", "fxKey", "ok"],
+            "properties": {
+              "skillId": { "type": "string", "minLength": 1 },
+              "skillStage": { "type": "integer", "minimum": 1 },
+              "fxKey": { "type": "string", "minLength": 1 },
+              "ok": { "type": "boolean" },
+              "reason": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "const": "evt_sfx_played"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["sfxKey", "dedupeEligible", "dedupeFailed"],
+            "properties": {
+              "sfxKey": { "type": "string", "minLength": 1 },
+              "dedupeEligible": { "type": "boolean" },
+              "dedupeFailed": { "type": "boolean" },
+              "error": { "type": "boolean" }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "enum": ["evt_coin_drop", "evt_coin_reclaim"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "coinValue",
+              "fieldCoinValue",
+              "fieldCoinCount",
+              "serverAuthority",
+              "decisionId",
+              "auditHash",
+              "prevAuditHash"
+            ],
+            "properties": {
+              "coinValue": { "type": "integer", "minimum": 0 },
+              "fieldCoinValue": { "type": "integer", "minimum": 0 },
+              "fieldCoinCount": { "type": "integer", "minimum": 0 },
+              "reason": { "type": "string", "enum": ["drop", "death", "reclaim", "sync"] },
+              "coinAgeMs": { "type": "number", "minimum": 0 },
+              "reclaimRequested": { "type": "boolean" },
+              "reclaimSuccess": { "type": "boolean" },
+              "serverAuthority": { "type": "boolean" },
+              "decisionId": { "type": "string", "minLength": 6, "maxLength": 128 },
+              "auditHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "prevAuditHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "const": "evt_spawn_seed_audit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "rngSeed",
+              "rngStreamId",
+              "spawnBatchId",
+              "serverAuthority",
+              "auditHash",
+              "prevAuditHash"
+            ],
+            "properties": {
+              "rngSeed": { "type": "string", "minLength": 6, "maxLength": 128 },
+              "rngStreamId": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "spawnBatchId": { "type": "string", "minLength": 4, "maxLength": 128 },
+              "serverAuthority": { "type": "boolean" },
+              "auditHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "prevAuditHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "const": "evt_authority_state"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "domain",
+              "authorityMode",
+              "serverDecisionId",
+              "auditHash",
+              "prevAuditHash"
+            ],
+            "properties": {
+              "domain": { "type": "string", "minLength": 3, "maxLength": 64 },
+              "authorityMode": { "type": "string", "enum": ["server", "hybrid", "client"] },
+              "serverDecisionId": { "type": "string", "minLength": 6, "maxLength": 128 },
+              "auditHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "prevAuditHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "const": "evt_coin_reconcile"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["serverGold", "localGold", "driftRate", "ackP95Ms"],
+            "properties": {
+              "serverGold": { "type": "integer", "minimum": 0 },
+              "localGold": { "type": "integer", "minimum": 0 },
+              "driftRate": { "type": "number", "minimum": 0 },
+              "ackP95Ms": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eventName": {
+            "const": "evt_perf_sample"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["fpsP50", "tickP95Ms", "heapMbHourGrowth"],
+            "properties": {
+              "fpsP50": { "type": "number", "minimum": 0 },
+              "tickP95Ms": { "type": "number", "minimum": 0 },
+              "contactTickP95Ms": { "type": "number", "minimum": 0 },
+              "heapMbHourGrowth": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  ]
+}

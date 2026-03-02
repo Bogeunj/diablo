@@ -1,0 +1,291 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:f19a7079-a414-49f7-acee-00a509353a18",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-03-01T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "project-diablo-ops-sbom-generator",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "project-diablo-idle-prototype",
+      "version": "0.0.0",
+      "bomRef": "pkg:generic/project-diablo-idle-prototype@0.0.0",
+      "purl": "pkg:generic/project-diablo-idle-prototype@0.0.0"
+    },
+    "properties": [
+      {
+        "name": "asset.source",
+        "value": "https://kenney.nl/assets/impact-sounds, https://opengameart.org/content/oriented"
+      },
+      {
+        "name": "asset.licenseSpdx",
+        "value": "CC0-1.0"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "assets/audio/bgm_oriented.ogg",
+      "bomRef": "file:assets/audio/bgm_oriented.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d088a0e4d768adedd4228b4c5c78a2018972721aa03deee3a5b6ecb866e2d3a2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_coin_collect.ogg",
+      "bomRef": "file:assets/audio/sfx_coin_collect.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36b4ea107222d073c67ca64dde26944975609202d5090b2f2021213c1a7e35cd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_coin_drop.ogg",
+      "bomRef": "file:assets/audio/sfx_coin_drop.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1d2c4f9910d4529581ae56a9a9a01454c4619fbb7d6da7616221d8ec58cc0c4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_coin_reclaim.ogg",
+      "bomRef": "file:assets/audio/sfx_coin_reclaim.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "49fe4fafa2001bd0d312976796824571ca8429851f285997e1327d17bb34fd00"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_crit_ping.ogg",
+      "bomRef": "file:assets/audio/sfx_crit_ping.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_dodge_soft.ogg",
+      "bomRef": "file:assets/audio/sfx_dodge_soft.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_execute_cut.ogg",
+      "bomRef": "file:assets/audio/sfx_execute_cut.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0f2ba4dabde9a87eb9c188a19d31e0c2300fd321adeba08d3b9b8aa011d7037"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_hit_basic.ogg",
+      "bomRef": "file:assets/audio/sfx_hit_basic.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_level_up.ogg",
+      "bomRef": "file:assets/audio/sfx_level_up.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_player_death.ogg",
+      "bomRef": "file:assets/audio/sfx_player_death.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af07511902b309b3f6d8f0e1fafbe93869127fb88099ebdc0aa6a00a98dc3cb0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_poison_pop.ogg",
+      "bomRef": "file:assets/audio/sfx_poison_pop.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "765290ce32fa108c939a0dbd6fbacbcd05abde622b57b708eb8a64058ef4225a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/audio/sfx_rush_trigger.ogg",
+      "bomRef": "file:assets/audio/sfx_rush_trigger.ogg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4c0c3eb8ab6517583b8218ed03f28923d1b687379aab4c1d5a6d4c10cf8e500"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "assets/vendor/kenney_impact-sounds.zip",
+      "bomRef": "file:assets/vendor/kenney_impact-sounds.zip",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:generic/project-diablo-idle-prototype@0.0.0",
+      "dependsOn": [
+        "file:assets/audio/bgm_oriented.ogg",
+        "file:assets/audio/sfx_coin_collect.ogg",
+        "file:assets/audio/sfx_coin_drop.ogg",
+        "file:assets/audio/sfx_coin_reclaim.ogg",
+        "file:assets/audio/sfx_crit_ping.ogg",
+        "file:assets/audio/sfx_dodge_soft.ogg",
+        "file:assets/audio/sfx_execute_cut.ogg",
+        "file:assets/audio/sfx_hit_basic.ogg",
+        "file:assets/audio/sfx_level_up.ogg",
+        "file:assets/audio/sfx_player_death.ogg",
+        "file:assets/audio/sfx_poison_pop.ogg",
+        "file:assets/audio/sfx_rush_trigger.ogg",
+        "file:assets/vendor/kenney_impact-sounds.zip"
+      ]
+    }
+  ]
+}

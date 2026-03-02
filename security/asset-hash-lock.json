@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "generatedAt": "2026-03-02T00:00:00Z",
+  "source": "https://kenney.nl/assets/impact-sounds, https://opengameart.org/content/oriented",
+  "licenseSpdx": "CC0-1.0",
+  "assets": [
+    {
+      "path": "assets/audio/bgm_oriented.ogg",
+      "sha256": "d088a0e4d768adedd4228b4c5c78a2018972721aa03deee3a5b6ecb866e2d3a2"
+    },
+    {
+      "path": "assets/audio/bgm_blight_marsh.ogg",
+      "sha256": "88d9956c98282523dd1a00fc6023ee01619818c4ce138c52816e0a39f837fa50"
+    },
+    {
+      "path": "assets/audio/bgm_ember_stronghold.ogg",
+      "sha256": "bf1bcd2f81953142d8a2e79766d37ca0bde5c11a435f109f026b0cb937ce6085"
+    },
+    {
+      "path": "assets/audio/bgm_moss_frontier.ogg",
+      "sha256": "d088a0e4d768adedd4228b4c5c78a2018972721aa03deee3a5b6ecb866e2d3a2"
+    },
+    {
+      "path": "assets/audio/bgm_void_abyss.ogg",
+      "sha256": "9580618dc851f70c3a11b5ff87672867de44cd38b35dabf926d6befde20e78d0"
+    },
+    {
+      "path": "assets/audio/sfx_coin_collect.ogg",
+      "sha256": "36b4ea107222d073c67ca64dde26944975609202d5090b2f2021213c1a7e35cd"
+    },
+    {
+      "path": "assets/audio/sfx_coin_drop.ogg",
+      "sha256": "c1d2c4f9910d4529581ae56a9a9a01454c4619fbb7d6da7616221d8ec58cc0c4"
+    },
+    {
+      "path": "assets/audio/sfx_coin_reclaim.ogg",
+      "sha256": "49fe4fafa2001bd0d312976796824571ca8429851f285997e1327d17bb34fd00"
+    },
+    {
+      "path": "assets/audio/sfx_crit_ping.ogg",
+      "sha256": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4"
+    },
+    {
+      "path": "assets/audio/sfx_dodge_soft.ogg",
+      "sha256": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089"
+    },
+    {
+      "path": "assets/audio/sfx_execute_cut.ogg",
+      "sha256": "b0f2ba4dabde9a87eb9c188a19d31e0c2300fd321adeba08d3b9b8aa011d7037"
+    },
+    {
+      "path": "assets/audio/sfx_hit_basic.ogg",
+      "sha256": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c"
+    },
+    {
+      "path": "assets/audio/sfx_level_up.ogg",
+      "sha256": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    {
+      "path": "assets/audio/sfx_player_death.ogg",
+      "sha256": "af07511902b309b3f6d8f0e1fafbe93869127fb88099ebdc0aa6a00a98dc3cb0"
+    },
+    {
+      "path": "assets/audio/sfx_poison_pop.ogg",
+      "sha256": "765290ce32fa108c939a0dbd6fbacbcd05abde622b57b708eb8a64058ef4225a"
+    },
+    {
+      "path": "assets/audio/sfx_rush_trigger.ogg",
+      "sha256": "f4c0c3eb8ab6517583b8218ed03f28923d1b687379aab4c1d5a6d4c10cf8e500"
+    },
+    {
+      "path": "assets/vendor/kenney_impact-sounds.zip",
+      "sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8"
+    }
+  ]
+}

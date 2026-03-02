@@ -1,0 +1,19 @@
+{
+  "name": "project-diablo-idle-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check game.js",
+    "typecheck": "node --check game.js && node --check qa/game.qa.test.mjs",
+    "test": "node --test qa/game.qa.test.mjs",
+    "verify": "npm run build && npm run typecheck && npm run test",
+    "ops:gate:contract": "node scripts/ops/verify_release_contract_round3.mjs",
+    "ops:gate:assets": "node scripts/ops/verify_asset_hash_lock.mjs && node scripts/ops/verify_audio_manifest.mjs && node scripts/ops/verify_event_schema.mjs && node scripts/ops/verify_signed_bundle.mjs && node scripts/ops/check_size_budgets.mjs",
+    "ops:gate:signed-bundle": "node scripts/ops/verify_signed_bundle.mjs",
+    "ops:gate:sbom": "node scripts/ops/generate_sbom.mjs --check",
+    "ops:gate:sca": "npm audit --audit-level=high --omit=dev",
+    "ops:gate:license": "node scripts/ops/verify_dependency_licenses.mjs",
+    "ops:gate:loadtest": "node scripts/ops/verify_load_test_gate.mjs",
+    "ops:gate:release": "npm run verify && npm run ops:gate:contract && npm run ops:gate:assets && npm run ops:gate:sbom && npm run ops:gate:license && npm run ops:gate:sca && npm run ops:gate:loadtest"
+  }
+}

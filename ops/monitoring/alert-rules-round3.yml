@@ -1,0 +1,275 @@
+version: 1
+name: round3-ops-alerts
+owner: operations
+schemaVersion: "2.0.0"
+
+rules:
+  - id: R3-OPS-KILLRATE
+    metric: low_level_kill_rate
+    description: L1-L5 kill/encounter ratio
+    warning:
+      op: "<"
+      value: 0.35
+      window: 15m
+    critical:
+      op: "<"
+      value: 0.2
+      window: 10m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:balance.deathReliefCap:+2
+
+  - id: R3-OPS-RESPAWN-SURVIVAL
+    metric: respawn_survival_p50_sec
+    description: P50 survival duration after respawn
+    warning:
+      op: "<"
+      value: 18
+      window: 15m
+    critical:
+      op: "<"
+      value: 10
+      window: 10m
+    action:
+      warn: notify:ops-channel
+      critical: notify:oncall-pager
+
+  - id: R3-OPS-FX-SUCCESS
+    metric: skill_fx_success_rate
+    description: successful fx triggers over total triggers
+    warning:
+      op: "<"
+      value: 0.985
+      window: 15m
+    critical:
+      op: "<"
+      value: 0.97
+      window: 10m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:fx.qualityMode:low
+
+  - id: R3-OPS-COIN-DRIFT
+    metric: coin_drift_rate
+    description: abs(server-local)/server
+    warning:
+      op: ">"
+      value: 0.005
+      window: 15m
+    critical:
+      op: ">"
+      value: 0.01
+      window: 10m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:coin.dropMultiplier:0 && audit:coin:detail
+
+  - id: R3-OPS-SFX-DEDUPE
+    metric: sfx_dedupe_error_rate
+    description: dedupeFailed over dedupeEligible playback attempts
+    warning:
+      op: ">"
+      value: 0.008
+      window: 15m
+    critical:
+      op: ">"
+      value: 0.015
+      window: 10m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:sfx.enableDedup:true && notify:oncall-pager
+
+  - id: R3-OPS-FPS
+    metric: fps_p50
+    description: render performance p50
+    warning:
+      op: "<"
+      value: 45
+      window: 10m
+    critical:
+      op: "<"
+      value: 30
+      window: 5m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:fx.qualityMode:low
+
+  - id: R3-OPS-FRAME-TIME
+    metric: frame_time_p95_ms
+    description: frame time p95 from perf samples
+    warning:
+      op: ">"
+      value: 22
+      window: 10m
+    critical:
+      op: ">"
+      value: 33
+      window: 5m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:fx.qualityMode:low && notify:oncall-pager
+
+  - id: R4-OPS-CONTACT-TICK
+    metric: contact_tick_p95_ms
+    description: rotating-weapon multi-hit contact processing time p95
+    warning:
+      op: ">"
+      value: 12
+      window: 10m
+    critical:
+      op: ">"
+      value: 18
+      window: 5m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:combat.multiHitBudget:degrade && notify:oncall-pager
+
+  - id: R3-OPS-HEAP-GROWTH
+    metric: heap_mb_hour_growth
+    description: hourly heap growth from perf samples
+    warning:
+      op: ">"
+      value: 5.0
+      window: 15m
+    critical:
+      op: ">"
+      value: 8.0
+      window: 10m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:fx.qualityMode:low && notify:oncall-pager
+
+  - id: R3-OPS-COIN-ACK
+    metric: coin_sync_ack_p95_ms
+    description: coin reconcile ack latency p95
+    warning:
+      op: ">"
+      value: 250
+      window: 15m
+    critical:
+      op: ">"
+      value: 400
+      window: 10m
+    action:
+      warn: notify:ops-channel
+      critical: remote-config:coin.dropMultiplier:0 && audit:coin:detail && notify:oncall-pager
+
+  - id: R3-OPS-DEATH-LOOP
+    metric: death_loop_per_session_5m
+    description: repeated respawn starts in short window
+    warning:
+      op: ">="
+      value: 5
+      window: 5m
+    critical:
+      op: ">="
+      value: 8
+      window: 5m
+    action:
+      warn: notify:ops-channel
+      critical: notify:oncall-pager && remote-config:balance.deathReliefCap:+3
+
+  - id: R4-OPS-RESPAWN-FREQUENCY
+    metric: respawn_frequency_per_session_5m
+    description: respawn burst frequency per session in 5 minutes
+    warning:
+      op: ">="
+      value: 4
+      window: 5m
+    critical:
+      op: ">="
+      value: 6
+      window: 5m
+    action:
+      warn: notify:ops-channel
+      critical: notify:oncall-pager && remote-config:balance.deathReliefCap:+2
+
+  - id: R4-OPS-GOLD-RETENTION
+    metric: gold_retention_value_p95
+    description: p95 field gold retained before reclaim
+    warning:
+      op: ">"
+      value: 600
+      window: 15m
+    critical:
+      op: ">"
+      value: 900
+      window: 10m
+    action:
+      warn: notify:ops-channel && cleanup:coin:soft
+      critical: notify:oncall-pager && cleanup:coin:hard && audit:coin:detail
+
+  - id: R4-OPS-RECLAIM-SUCCESS
+    metric: post_death_reclaim_success_rate
+    description: successful post-death reclaim events over reclaim requests
+    warning:
+      op: "<"
+      value: 0.98
+      window: 15m
+    critical:
+      op: "<"
+      value: 0.95
+      window: 10m
+    action:
+      warn: notify:ops-channel && cleanup:coin:soft
+      critical: notify:oncall-pager && cleanup:coin:hard && remote-config:coin.reclaimVacuum:true
+
+  - id: R4-OPS-EVENT-LAG
+    metric: event_processing_lag_p95_ms
+    description: event ingestion/processing latency p95
+    warning:
+      op: ">"
+      value: 200
+      window: 10m
+    critical:
+      op: ">"
+      value: 350
+      window: 5m
+    action:
+      warn: notify:ops-channel
+      critical: notify:oncall-pager && audit:event:detail
+
+  - id: R4-OPS-EVENT-BURST
+    metric: event_burst_rate_per_min
+    description: event ingest burst rate per minute
+    warning:
+      op: ">"
+      value: 1200
+      window: 5m
+    critical:
+      op: ">"
+      value: 1800
+      window: 3m
+    action:
+      warn: notify:ops-channel
+      critical: notify:oncall-pager && audit:event:detail
+
+  - id: R4-OPS-DUP-REWARD
+    metric: duplicate_reward_rate
+    description: duplicate reward detection rate over reward decisions
+    warning:
+      op: ">"
+      value: 0.001
+      window: 15m
+    critical:
+      op: ">"
+      value: 0.003
+      window: 10m
+    action:
+      warn: notify:ops-channel && audit:coin:detail
+      critical: notify:oncall-pager && audit:coin:detail && remote-config:coin.reclaimVacuum:true
+
+  - id: R3-OPS-COIN-MISMATCH
+    metric: coin_mismatch_count_5m
+    description: number of reconcile mismatches in 5 minutes
+    warning:
+      op: ">="
+      value: 3
+      window: 5m
+    critical:
+      op: ">="
+      value: 7
+      window: 5m
+    action:
+      warn: notify:ops-channel
+      critical: notify:oncall-pager && audit:coin:detail

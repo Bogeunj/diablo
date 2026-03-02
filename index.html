@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idle Diablo Prototype</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-hud">
+        <div class="panel stat-block">
+          <div class="row between">
+            <span class="kpi-label">레벨 <strong class="kpi-value" id="level">1</strong></span>
+            <span class="kpi-label">스킬 포인트 <strong class="kpi-value" id="skill-points">0</strong></span>
+          </div>
+          <div class="meter">
+            <div id="exp-fill" class="fill exp"></div>
+          </div>
+          <div class="meter-label" id="exp-text">EXP 0 / 100</div>
+          <div class="meter">
+            <div id="hp-fill" class="fill hp"></div>
+          </div>
+          <div class="meter-label" id="hp-text">HP 100 / 100</div>
+        </div>
+
+        <div class="panel info-block">
+          <p class="section-title">전투 정보</p>
+          <div class="row between"><span class="kpi-label">골드</span><strong class="kpi-value" id="gold">0</strong></div>
+          <div class="row between"><span class="kpi-label">누적 코인</span><strong class="kpi-value" id="total-coins">0</strong></div>
+          <div class="row between"><span class="kpi-label">필드 코인</span><strong class="kpi-value" id="field-coins">0</strong></div>
+          <div class="row between"><span class="kpi-label">DPS</span><strong class="kpi-value" id="dps">0</strong></div>
+          <div id="growth-hint" class="growth-hint">성장 유도: 다음 분기 준비 중</div>
+          <div id="grace-state" class="assist-state">부활 보호 없음</div>
+          <div id="respawn-boost-ui" class="respawn-boost" aria-hidden="true">
+            <div class="respawn-boost-head row between">
+              <span class="respawn-boost-label">부활 가속</span>
+              <strong id="respawn-boost-text" class="respawn-boost-text">이동 +0%</strong>
+            </div>
+            <div class="respawn-boost-meter">
+              <div id="respawn-boost-fill" class="respawn-boost-fill"></div>
+            </div>
+          </div>
+          <div id="impact-state" class="impact-state" data-impact="basic">타격 시그니처: 기본</div>
+          <div id="hit-sound-state" class="impact-state" data-impact="basic">타격 사운드: 크런치 슬래시</div>
+          <div id="coin-flow-state" class="coin-flow-state">코인 상태: 드랍 대기</div>
+          <div id="pause-state" class="assist-state">게임 상태: 진행 중</div>
+          <button id="skill-cta" class="skill-cta" type="button">스킬 +</button>
+          <button id="toggle-pause" class="action quality-toggle" type="button">일시정지</button>
+          <button id="toggle-audio" class="action quality-toggle" type="button">음향: 켜짐</button>
+          <div class="audio-mixer" aria-label="오디오 믹서">
+            <div class="audio-row">
+              <label for="audio-master-slider">마스터</label>
+              <input id="audio-master-slider" type="range" min="0" max="1" step="0.01" value="0.85" />
+              <span id="audio-master-value">85%</span>
+            </div>
+            <div class="audio-row">
+              <label for="audio-bgm-slider">BGM</label>
+              <input id="audio-bgm-slider" type="range" min="0" max="1" step="0.01" value="0.72" />
+              <span id="audio-bgm-value">72%</span>
+            </div>
+            <div class="audio-row">
+              <label for="audio-sfx-slider">효과음</label>
+              <input id="audio-sfx-slider" type="range" min="0" max="1" step="0.01" value="0.9" />
+              <span id="audio-sfx-value">90%</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <section class="panel arena-panel">
+          <div class="arena-head row between">
+            <h2>아레나</h2>
+            <div class="target-rail" aria-live="polite">
+              <span id="current-target-badge" class="target-badge current">현재 타겟: 탐색 중</span>
+              <span id="next-target-badge" class="target-badge next">다음 타겟: 대기</span>
+            </div>
+          </div>
+          <canvas id="arena" width="820" height="440"></canvas>
+          <div id="toast-layer" class="toast-layer"></div>
+          <div id="pause-overlay" class="pause-overlay" aria-hidden="true">
+            <p>일시 정지됨</p>
+            <button id="pause-resume-btn" class="action" type="button">게임 재개</button>
+          </div>
+        </section>
+
+        <aside class="panel inventory-panel">
+          <h2>단검 인벤토리</h2>
+          <div class="best-weapon">
+            장착: <span id="equipped">낡은 단검 Lv.1</span>
+          </div>
+          <button id="merge-btn" class="action" type="button">자동 합성</button>
+          <div id="inventory-grid" class="inventory-grid"></div>
+          <div class="legend">
+            <span class="rarity common">일반</span>
+            <span class="rarity magic">마법</span>
+            <span class="rarity rare">희귀</span>
+            <span class="rarity unique">전설</span>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="panel bottom-hud">
+        <section class="world-panel" aria-label="전장 진행도">
+          <p class="section-title">전장 로드맵</p>
+          <div id="world-status" class="world-status">현재 전장: 이끼 전초지</div>
+          <div id="world-next-unlock" class="world-next-unlock">다음 전장 해금 조건을 확인하세요.</div>
+          <div id="world-map-track" class="world-map-track"></div>
+        </section>
+        <p class="section-title">전투 로그</p>
+        <div class="target-flow">
+          <span>현재 표적 <strong id="target-current">-</strong></span>
+          <span>다음 표적 <strong id="target-next">-</strong></span>
+        </div>
+        <button id="open-skill-tree" class="action" type="button">스킬트리</button>
+        <div id="combat-log" class="combat-log"></div>
+      </footer>
+    </div>
+
+    <div id="skill-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card">
+        <div class="row between">
+          <h3>암살 스킬트리</h3>
+          <button id="close-skill-tree" class="close" type="button">닫기</button>
+        </div>
+        <p class="subtitle">핵심 정보만 보고 빠르게 투자하세요.</p>
+        <div class="tree-layout">
+          <section class="tree-main" aria-label="스킬트리 본문">
+            <div class="tree-toolbar">
+              <div id="tree-filter-bar" class="tree-filter-bar" role="tablist" aria-label="스킬트리 분기 필터">
+                <button type="button" class="tree-filter-btn active" data-tree-filter="all">전체</button>
+                <button type="button" class="tree-filter-btn" data-tree-filter="암살">암살</button>
+                <button type="button" class="tree-filter-btn" data-tree-filter="그림자">그림자</button>
+                <button type="button" class="tree-filter-btn" data-tree-filter="독살">독살</button>
+                <button type="button" class="tree-filter-btn" data-tree-filter="광폭">광폭</button>
+                <button type="button" class="tree-filter-btn" data-tree-filter="수확">수확</button>
+              </div>
+              <div class="tree-quick-actions">
+                <button id="skill-filter-available" class="tree-toggle" type="button" aria-pressed="false">습득 가능만 보기</button>
+                <button id="skill-focus-next" class="tree-toggle" type="button">다음 추천으로 이동</button>
+              </div>
+            </div>
+            <div class="tree-legend" aria-hidden="true">
+              <span class="tree-chip tree-assassination">암살</span>
+              <span class="tree-chip tree-shadow">그림자</span>
+              <span class="tree-chip tree-poison">독살</span>
+              <span class="tree-chip tree-frenzy">광폭</span>
+              <span class="tree-chip tree-harvest">수확</span>
+            </div>
+            <div id="tree-progress" class="tree-progress" aria-live="polite"></div>
+            <div id="tree-wrap" class="tree-wrap">
+              <svg id="skill-lines" class="skill-lines" viewBox="0 0 960 440" preserveAspectRatio="none"></svg>
+              <div id="skill-tree" class="skill-tree"></div>
+            </div>
+          </section>
+          <aside class="tree-side" aria-label="스킬 상세 안내">
+            <div class="tree-side-card">
+              <p class="section-title">선택 노드</p>
+              <h4 id="tree-focus-title">노드를 선택하면 정보가 표시됩니다.</h4>
+              <p id="tree-focus-desc">원하는 노드를 눌러 강화 조건을 확인하세요.</p>
+              <p id="tree-focus-req" class="tree-focus-req">조건: 노드 클릭 시 선행/레벨/SP 요구치 표시</p>
+            </div>
+            <div class="tree-side-card">
+              <p class="section-title">다음 추천</p>
+              <h4 id="tree-recommend-title">로딩 중...</h4>
+              <p id="tree-recommend-reason">추천 노드 계산 중</p>
+            </div>
+            <div class="tree-side-card">
+              <p class="section-title">빠른 팁</p>
+              <p>망령 돌진은 <strong>암습 2레벨</strong> + <strong>독날 2레벨</strong> + <strong>캐릭터 6레벨</strong>이 필요합니다.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

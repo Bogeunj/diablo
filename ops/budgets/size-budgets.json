@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "label": "bundle:game.js",
+      "type": "file",
+      "path": "game.js",
+      "maxBytes": 100000
+    },
+    {
+      "label": "bundle:style.css",
+      "type": "file",
+      "path": "style.css",
+      "maxBytes": 25000
+    },
+    {
+      "label": "audio:runtime",
+      "type": "dir",
+      "path": "assets/audio",
+      "maxBytes": 820000,
+      "extensions": [".ogg"]
+    },
+    {
+      "label": "audio:source-archive",
+      "type": "dir",
+      "path": "assets/vendor",
+      "maxBytes": 900000,
+      "extensions": [".zip"]
+    }
+  ]
+}
